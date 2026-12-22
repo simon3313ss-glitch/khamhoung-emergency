@@ -51,9 +51,9 @@ h2{font-size:15px;font-weight:700;color:var(--muted);margin:28px 6px 10px}
 .dot.navy{background:#1b2a4a}
 @media (prefers-color-scheme:dark){.dot.navy{background:#3d5384}}
 .call.main{background:var(--red);color:#fff;min-height:116px;box-shadow:0 8px 24px rgba(215,38,30,.28)}
-.call.main .num{font-size:40px}
+.call.main .num{font-size:clamp(22px,7.2vw,34px);white-space:nowrap}
 .call.main small{color:rgba(255,255,255,.85)}
-.call.main .dot{background:#fff;color:var(--red);width:60px;height:60px}
+.call.main .dot{background:#fff;color:var(--red);width:56px;height:56px}
 .alt{display:flex;flex-direction:column;gap:0;margin:4px 6px 0;color:var(--muted);font-size:15px}
 .alt a{font-weight:700;color:var(--text);display:inline-block;min-height:44px;line-height:44px}
 
@@ -147,17 +147,17 @@ details .in{padding:0 16px 16px;font-size:15px}
  <div><h1>ເບີສຸກເສີນ</h1><p>ບ້ານຄຳຮຸ່ງ · ເມືອງໄຊທານີ</p></div>
 </header>
 
-<a class="call" href="tel:+8562058446673">
- <span class="dot" style="background:#1d4fd8"><svg><use href="#ph"/></svg></span>
+<a class="call main" href="tel:+8562058446673">
  <span class="txt"><b>ປ້ອງກັນບ້ານຄຳຮຸ່ງ (ແສງອາລຸນ)</b><span class="num">020 58 446 673</span></span>
+ <span class="dot"><svg><use href="#ph"/></svg></span>
 </a>
 <a class="call" href="tel:+8562093015314">
  <span class="dot" style="background:#15803d"><svg><use href="#ph"/></svg></span>
  <span class="txt"><b>ມ້ອນ</b><span class="num">020 9301 5314</span></span>
 </a>
-<a class="call main" href="tel:1623">
+<a class="call" href="tel:1623">
+ <span class="dot" style="background:#d7261e"><svg><use href="#ph"/></svg></span>
  <span class="txt"><b>ກູ້ໄພນະຄອນຫຼວງ</b><span class="num">1623</span><small>ຟຣີ · 24 ຊົ່ວໂມງ · ອຸບັດຕິເຫດ, ເຈັບປ່ວຍ</small></span>
- <span class="dot"><svg><use href="#ph"/></svg></span>
 </a>
 <a class="call" href="tel:1191">
  <span class="dot navy"><svg><use href="#ph"/></svg></span>
