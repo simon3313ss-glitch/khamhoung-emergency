@@ -81,6 +81,7 @@ ol{padding-left:22px}
 <div class="row"><div class="who">ທີມກູ້ໄພອື່ນ<br>
  <a class="num" href="tel:1624">1624</a>, <a class="num" href="tel:1625">1625</a>, <a class="num" href="tel:1628">1628</a>, <a class="num" href="tel:1630">1630</a>
  <small>ອາດມີການປ່ຽນແປງ</small></div><button data-copy="1624, 1625, 1628, 1630">ສຳເນົາ</button></div>
+<div class="row"><div class="who">ມ້ອນ<br><a class="num" href="tel:+8562093015314">020 9301 5314</a></div><button data-copy="020 9301 5314">ສຳເນົາ</button></div>
 
 <h2>ບັນທຶກ ແລະ ແບ່ງປັນ</h2>
 <p class="warn" id="inapp" hidden>ເປີດຢູ່ໃນແອັບແຊັດ: ກົດໂທໄດ້ປົກກະຕິ, ແຕ່ຈະບັນທຶກເບີ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ໃຫ້ກົດ ⋯ ຫຼື ⋮ → "ເປີດໃນ Safari / Chrome" ກ່ອນ.</p>
@@ -118,7 +119,8 @@ const ALL = `ເບີສຸກເສີນ ບ້ານຄຳຮຸ່ງ
 ຕຳຫຼວດທ່ອງທ່ຽວ: 021 251 128
 ກູ້ໄພ ກາແດງລາວ: 020 5996 6111
 ກູ້ໄພ ກາແດງລາວ (ສຳຮອງ): 020 2200 5563
-ທີມກູ້ໄພອື່ນ: 1624, 1625, 1628, 1630`;
+ທີມກູ້ໄພອື່ນ: 1624, 1625, 1628, 1630
+ມ້ອນ: 020 9301 5314`;
 const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1800); };
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); }
