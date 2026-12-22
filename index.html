@@ -73,6 +73,10 @@ h2{font-size:15px;font-weight:700;color:var(--muted);margin:28px 6px 10px}
 .btn{font:inherit;font-weight:700;min-height:52px;border-radius:16px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn.primary{background:var(--text);color:var(--bg)}
+.btn.save{margin-top:16px;min-height:68px;background:#15803d;color:#fff;font-size:18px;box-shadow:0 6px 18px rgba(21,128,61,.25)}
+.btn.save svg{width:26px;height:26px}
+.btn.save span{text-align:left;line-height:1.3}
+.btn.save small{display:block;font-weight:400;font-size:14px;opacity:.9}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .pair .btn{font-size:15px}
 
@@ -133,6 +137,9 @@ details .in{padding:0 16px 16px;font-size:15px}
  <span>1191 ໂທບໍ່ຕິດ? <a href="tel:+85621212706">021 212 706</a></span>
 </div>
 
+<a class="btn save" href="Khamhoung-emergency.vcf"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 12.5-4.3M19 14v6M16 17h6"/></svg><span>ເພີ່ມເບີທັງໝົດເຂົ້າລາຍຊື່ໂທ<small>ໂທໄດ້ເຖິງບໍ່ມີອິນເຕີເນັດ</small></span></a>
+<p class="note" id="inapp" hidden>ເປີດຢູ່ໃນແອັບແຊັດ: ກົດໂທໄດ້ປົກກະຕິ, ແຕ່ຈະເພີ່ມເບີເຂົ້າລາຍຊື່ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ໃຫ້ກົດ ⋯ ຫຼື ⋮ → "ເປີດໃນ Safari / Chrome" ກ່ອນ.</p>
+
 <h2>ເບີອື່ນໆ</h2>
 <div class="list">
  <div class="row"><div class="who"><div class="name">ລົດໂຮງໝໍສຸກເສີນ</div><a class="num" href="tel:1195">1195</a></div><button class="icon-btn" data-copy="1195" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
@@ -148,10 +155,8 @@ details .in{padding:0 16px 16px;font-size:15px}
   <small>ອາດມີການປ່ຽນແປງ</small></div><button class="icon-btn" data-copy="1624, 1625, 1628, 1630" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
 </div>
 
-<h2>ບັນທຶກ ແລະ ແບ່ງປັນ</h2>
-<p class="note" id="inapp" hidden>ເປີດຢູ່ໃນແອັບແຊັດ: ກົດໂທໄດ້ປົກກະຕິ, ແຕ່ຈະບັນທຶກເບີ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ໃຫ້ກົດ ⋯ ຫຼື ⋮ → "ເປີດໃນ Safari / Chrome" ກ່ອນ.</p>
-<a class="btn primary" href="Khamhoung-emergency.vcf"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ</a>
-<div class="pair">
+<h2>ແບ່ງປັນ</h2>
+<div class="pair" style="margin-top:0">
  <button class="btn" id="share"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>ແບ່ງປັນ</button>
  <button class="btn" id="copyall"><svg><use href="#cp"/></svg>ສຳເນົາທັງໝົດ</button>
 </div>
@@ -180,7 +185,7 @@ details .in{padding:0 16px 16px;font-size:15px}
  <li>ກົດ <span class="chip">ติดตั้ง</span> ຫຼື <span class="chip">เพิ่ม</span></li>
 </ol>
 <p style="margin:0"><b>ເພື່ອໃຊ້ຕອນບໍ່ມີອິນເຕີເນັດ:</b> ເພີ່ມແລ້ວ ໃຫ້ກົດເປີດໄອຄອນ 1 ເທື່ອ ຕອນທີ່ຍັງມີເນັດ.
-ທາງທີ່ແນ່ນອນທີ່ສຸດ ແມ່ນກົດ "ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ": ເບີໃນລາຍຊື່ ໂທໄດ້ສະເໝີ ເຖິງບໍ່ມີເນັດ.</p>
+ທາງທີ່ແນ່ນອນທີ່ສຸດ ແມ່ນກົດ "ເພີ່ມເບີທັງໝົດເຂົ້າລາຍຊື່ໂທ": ເບີໃນລາຍຊື່ ໂທໄດ້ສະເໝີ ເຖິງບໍ່ມີເນັດ.</p>
 </div>
 </details>
 
