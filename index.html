@@ -83,7 +83,8 @@ ol{padding-left:22px}
  <small>ອາດມີການປ່ຽນແປງ</small></div><button data-copy="1624, 1625, 1628, 1630">ສຳເນົາ</button></div>
 
 <h2>ບັນທຶກ ແລະ ແບ່ງປັນ</h2>
-<a class="btn main" href="Khamhoung-emergency.vcf" download>ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ</a>
+<p class="warn" id="inapp" hidden>ເປີດຢູ່ໃນແອັບແຊັດ: ກົດໂທໄດ້ປົກກະຕິ, ແຕ່ຈະບັນທຶກເບີ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ໃຫ້ກົດ ⋯ ຫຼື ⋮ → "ເປີດໃນ Safari / Chrome" ກ່ອນ.</p>
+<a class="btn main" href="Khamhoung-emergency.vcf">ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ</a>
 <button class="btn" id="share">ແບ່ງປັນ</button>
 <button class="btn" id="copyall">ສຳເນົາຂໍ້ຄວາມທັງໝົດ</button>
 
@@ -135,6 +136,8 @@ document.getElementById('share').onclick = async () => {
   if (navigator.share) { try { await navigator.share({ title: document.title, text: 'ເບີສຸກເສີນ ບ້ານຄຳຮຸ່ງ', url: location.href }); } catch {} }
   else copy(location.href);
 };
+// in-app browsers of Messenger, Facebook, LINE, Instagram, Zalo, TikTok
+if (/FBAN|FBAV|FB_IAB|Line\/|Instagram|Zalo|musical_ly|Bytedance/i.test(navigator.userAgent)) document.getElementById('inapp').hidden = false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
 </body>
