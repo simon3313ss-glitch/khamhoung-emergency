@@ -1,9 +1,9 @@
 // Bump VERSION whenever a file changes, or phones keep the old copy (cache-first).
-const VERSION = 'v2';
+const VERSION = 'v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'Khamhoung-emergency.vcf'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))) // skip the HTTP cache, or an update stores the old files.then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
