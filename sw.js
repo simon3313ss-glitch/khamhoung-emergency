@@ -1,5 +1,5 @@
 // Bump VERSION whenever a file changes, or phones keep the old copy (cache-first).
-const VERSION = 'v13';
+const VERSION = 'v14';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'Khamhoung-emergency.vcf'];
 
 self.addEventListener('install', e => {
