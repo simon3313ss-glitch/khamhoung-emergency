@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#d7261e">
+<meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ເບີສຸກເສີນ">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=yes">
 <title>ເບີສຸກເສີນ ບ້ານຄຳຮຸ່ງ</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,87 +18,155 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap">
 <style>
-:root{--red:#d7261e;--bg:#f6f6f6;--card:#fff;--text:#1a1a1a;--muted:#555;--line:#e2e2e2}
-@media (prefers-color-scheme:dark){:root{--bg:#121212;--card:#1e1e1e;--text:#f1f1f1;--muted:#b5b5b5;--line:#333}}
-*{box-sizing:border-box}
+:root{
+  --red:#d7261e;--red-soft:#fdecea;
+  --bg:#f4f4f6;--card:#fff;--text:#111114;--muted:#6b6b76;--line:rgba(0,0,0,.07);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+  --r:22px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --red-soft:#3a1513;--bg:#0e0e10;--card:#1a1a1e;--text:#f2f2f5;--muted:#9a9aa6;--line:rgba(255,255,255,.08);--shadow:none;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:17px/1.5 "Noto Sans Lao",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-header{background:var(--red);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 20px}
-header .wrap{max-width:640px;margin:0 auto}
-h1{margin:0 0 14px;font-size:24px;text-align:center}
-h2{font-size:20px;margin:24px 0 10px}
-main{padding:0 16px calc(24px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
-.big{display:flex;align-items:center;gap:14px;min-height:88px;background:#fff;color:#1a1a1a;border-radius:16px;padding:12px 16px;margin:0 0 12px;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.big .ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}
-.big .ic svg{width:30px;height:30px;fill:#fff}
-.big b{display:block;font-size:19px}
-.big .num{display:block;font-size:28px;font-weight:700;color:#d7261e;letter-spacing:.5px}
-.big small{display:block;color:#444;font-size:15px}
-.alt{color:#fff;font-size:16px;margin:0}
-.alt a{color:#fff;font-weight:700;display:inline-block;min-height:44px;line-height:44px}
-.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.row .who{flex:1;min-width:0}
-.row a.num{display:inline-block;min-height:44px;line-height:44px;font-size:22px;font-weight:700;color:var(--red);text-decoration:none}
-.row small{display:block;color:var(--muted);font-size:14px}
-button,.btn{font:inherit;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;cursor:pointer}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px;text-decoration:none;font-weight:700}
-.btn.main{background:var(--red);color:#fff;border-color:var(--red)}
-ol{padding-left:22px}
-.how-t{margin:12px 0 4px}
+.wrap{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+svg{flex:none}
+a{color:inherit}
+
+header{display:flex;align-items:center;gap:12px;margin:4px 4px 20px}
+header img{width:44px;height:44px;border-radius:12px}
+h1{margin:0;font-size:22px;line-height:1.25}
+header p{margin:0;color:var(--muted);font-size:15px}
+h2{font-size:15px;font-weight:700;color:var(--muted);margin:28px 6px 10px}
+
+/* call cards */
+.call{display:flex;align-items:center;gap:14px;min-height:88px;padding:14px 16px;margin-bottom:10px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);text-decoration:none;transition:transform .1s}
+.call:active{transform:scale(.98)}
+.call .txt{flex:1;min-width:0}
+.call b{display:block;font-size:17px;line-height:1.3}
+.call .num{display:block;font-size:26px;font-weight:700;letter-spacing:.3px;line-height:1.25}
+.call small{display:block;color:var(--muted);font-size:14px}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.dot svg{width:24px;height:24px;fill:currentColor}
+.dot.navy{background:#1b2a4a}
+@media (prefers-color-scheme:dark){.dot.navy{background:#3d5384}}
+.call.main{background:var(--red);color:#fff;min-height:116px;box-shadow:0 8px 24px rgba(215,38,30,.28)}
+.call.main .num{font-size:40px}
+.call.main small{color:rgba(255,255,255,.85)}
+.call.main .dot{background:#fff;color:var(--red);width:60px;height:60px}
+.alt{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 6px 0;color:var(--muted);font-size:15px}
+.alt a{font-weight:700;color:var(--text);display:inline-block;min-height:44px;line-height:44px}
+
+/* grouped list */
+.list{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .who{flex:1;min-width:0;padding:6px 0}
+.row .name{font-size:15px;color:var(--muted)}
+.row a.num{display:inline-block;min-height:40px;line-height:40px;font-size:20px;font-weight:700;color:var(--red);text-decoration:none;margin-right:6px}
+.row small{display:block;color:var(--muted);font-size:13px}
+.icon-btn{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.icon-btn:active{background:var(--line)}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* actions */
+.btn{font:inherit;font-weight:700;min-height:52px;border-radius:16px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:var(--text);color:var(--bg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair .btn{font-size:15px}
+
+/* info */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.steps .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red-soft);color:var(--red);font-weight:700;display:grid;place-items:center;font-size:15px}
+.note{border-radius:18px;padding:14px 16px;font-size:15px;background:#fff4dc;color:#4a3500;margin-top:10px}
+@media (prefers-color-scheme:dark){.note{background:#33290f;color:#f3dfa8}}
+details{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-top:10px}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details .in{padding:0 16px 16px;font-size:15px}
+.how-t{margin:4px 0}
+.how{margin:0 0 12px;padding-left:20px}
 .how li{margin-bottom:6px}
-.chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 8px;font-family:"Noto Sans Thai","Noto Sans Lao",system-ui,sans-serif}
+.chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 8px;font-family:"Noto Sans Thai","Noto Sans Lao",system-ui,sans-serif}
 .chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ios{color:#0a84ff}
-.warn{border-left:6px solid #f0a500;background:#fff6e0;color:#3a2a00;padding:12px 14px;border-radius:8px}
-.src{color:var(--muted);font-size:14px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+.src{color:var(--muted);font-size:13px;margin:20px 6px 0}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:15px}
 #toast.on{opacity:1}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol></svg>
-<header><div class="wrap">
-<h1>ເບີສຸກເສີນ ບ້ານຄຳຮຸ່ງ</h1>
-<a class="big" href="tel:1623">
- <span class="ic" style="background:#d7261e"><svg><use href="#ph"/></svg></span>
- <span><b>ກູ້ໄພນະຄອນຫຼວງ</b><span class="num">1623</span><small>ຟຣີ · 24 ຊົ່ວໂມງ · ອຸບັດຕິເຫດ, ເຈັບປ່ວຍ</small></span>
-</a>
-<a class="big" href="tel:+8562058446673">
- <span class="ic" style="background:#1d4fd8"><svg><use href="#ph"/></svg></span>
- <span><b>ປ້ອງກັນບ້ານຄຳຮຸ່ງ (ແສງອາລຸນ)</b><span class="num">020 58 446 673</span></span>
-</a>
-<a class="big" href="tel:1191">
- <span class="ic" style="background:#1b2a4a"><svg><use href="#ph"/></svg></span>
- <span><b>ຕຳຫຼວດ ສາຍດ່ວນ</b><span class="num">1191</span></span>
-</a>
-<a class="big" href="tel:+8562093015314">
- <span class="ic" style="background:#15803d"><svg><use href="#ph"/></svg></span>
- <span><b>ມ້ອນ</b><span class="num">020 9301 5314</span></span>
-</a>
-<p class="alt">1623 ໂທບໍ່ຕິດ? <a href="tel:+8562056668825">020 5666 8825</a></p>
-<p class="alt">1191 ໂທບໍ່ຕິດ? <a href="tel:+85621212706">021 212 706</a></p>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ph" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+ <symbol id="cp" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+</svg>
+<div class="wrap">
 
-<main>
+<header>
+ <img src="icon-192.png" alt="">
+ <div><h1>ເບີສຸກເສີນ</h1><p>ບ້ານຄຳຮຸ່ງ · ເມືອງໄຊທານີ</p></div>
+</header>
+
+<a class="call main" href="tel:1623">
+ <span class="txt"><b>ກູ້ໄພນະຄອນຫຼວງ</b><span class="num">1623</span><small>ຟຣີ · 24 ຊົ່ວໂມງ · ອຸບັດຕິເຫດ, ເຈັບປ່ວຍ</small></span>
+ <span class="dot"><svg><use href="#ph"/></svg></span>
+</a>
+<a class="call" href="tel:+8562058446673">
+ <span class="dot" style="background:#1d4fd8"><svg><use href="#ph"/></svg></span>
+ <span class="txt"><b>ປ້ອງກັນບ້ານຄຳຮຸ່ງ (ແສງອາລຸນ)</b><span class="num">020 58 446 673</span></span>
+</a>
+<a class="call" href="tel:1191">
+ <span class="dot navy"><svg><use href="#ph"/></svg></span>
+ <span class="txt"><b>ຕຳຫຼວດ ສາຍດ່ວນ</b><span class="num">1191</span></span>
+</a>
+<a class="call" href="tel:+8562093015314">
+ <span class="dot" style="background:#15803d"><svg><use href="#ph"/></svg></span>
+ <span class="txt"><b>ມ້ອນ</b><span class="num">020 9301 5314</span></span>
+</a>
+<div class="alt">
+ <span>1623 ໂທບໍ່ຕິດ? <a href="tel:+8562056668825">020 5666 8825</a></span>
+ <span>1191 ໂທບໍ່ຕິດ? <a href="tel:+85621212706">021 212 706</a></span>
+</div>
+
 <h2>ເບີອື່ນໆ</h2>
-<div class="row"><div class="who">ລົດໂຮງໝໍສຸກເສີນ<br><a class="num" href="tel:1195">1195</a></div><button data-copy="1195">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ລົດໂຮງໝໍ (ສຳຮອງ)<br><a class="num" href="tel:+856305257239">030 525 7239</a></div><button data-copy="030 525 7239">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ດັບເພີງ<br><a class="num" href="tel:1190">1190</a></div><button data-copy="1190">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ຕຳຫຼວດນະຄອນຫຼວງ<br><a class="num" href="tel:+85621212706">021 212 706</a></div><button data-copy="021 212 706">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ຕຳຫຼວດນະຄອນຫຼວງ (ສຳຮອງ)<br><a class="num" href="tel:+85621212703">021 212 703</a><small>ອາດມີການປ່ຽນແປງ</small></div><button data-copy="021 212 703">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ຕຳຫຼວດທ່ອງທ່ຽວ<br><a class="num" href="tel:+85621251128">021 251 128</a></div><button data-copy="021 251 128">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ກູ້ໄພ ກາແດງລາວ<br><a class="num" href="tel:+8562059966111">020 5996 6111</a></div><button data-copy="020 5996 6111">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ກູ້ໄພ ກາແດງລາວ (ສຳຮອງ)<br><a class="num" href="tel:+8562022005563">020 2200 5563</a></div><button data-copy="020 2200 5563">ສຳເນົາ</button></div>
-<div class="row"><div class="who">ທີມກູ້ໄພອື່ນ<br>
- <a class="num" href="tel:1624">1624</a>, <a class="num" href="tel:1625">1625</a>, <a class="num" href="tel:1628">1628</a>, <a class="num" href="tel:1630">1630</a>
- <small>ອາດມີການປ່ຽນແປງ</small></div><button data-copy="1624, 1625, 1628, 1630">ສຳເນົາ</button></div>
+<div class="list">
+ <div class="row"><div class="who"><div class="name">ລົດໂຮງໝໍສຸກເສີນ</div><a class="num" href="tel:1195">1195</a></div><button class="icon-btn" data-copy="1195" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ລົດໂຮງໝໍ (ສຳຮອງ)</div><a class="num" href="tel:+856305257239">030 525 7239</a></div><button class="icon-btn" data-copy="030 525 7239" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ດັບເພີງ</div><a class="num" href="tel:1190">1190</a></div><button class="icon-btn" data-copy="1190" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ຕຳຫຼວດນະຄອນຫຼວງ</div><a class="num" href="tel:+85621212706">021 212 706</a></div><button class="icon-btn" data-copy="021 212 706" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ຕຳຫຼວດນະຄອນຫຼວງ (ສຳຮອງ)</div><a class="num" href="tel:+85621212703">021 212 703</a><small>ອາດມີການປ່ຽນແປງ</small></div><button class="icon-btn" data-copy="021 212 703" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ຕຳຫຼວດທ່ອງທ່ຽວ</div><a class="num" href="tel:+85621251128">021 251 128</a></div><button class="icon-btn" data-copy="021 251 128" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ກູ້ໄພ ກາແດງລາວ</div><a class="num" href="tel:+8562059966111">020 5996 6111</a></div><button class="icon-btn" data-copy="020 5996 6111" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ກູ້ໄພ ກາແດງລາວ (ສຳຮອງ)</div><a class="num" href="tel:+8562022005563">020 2200 5563</a></div><button class="icon-btn" data-copy="020 2200 5563" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+ <div class="row"><div class="who"><div class="name">ທີມກູ້ໄພອື່ນ</div>
+  <a class="num" href="tel:1624">1624</a><a class="num" href="tel:1625">1625</a><a class="num" href="tel:1628">1628</a><a class="num" href="tel:1630">1630</a>
+  <small>ອາດມີການປ່ຽນແປງ</small></div><button class="icon-btn" data-copy="1624, 1625, 1628, 1630" aria-label="ສຳເນົາ"><svg><use href="#cp"/></svg></button></div>
+</div>
 
 <h2>ບັນທຶກ ແລະ ແບ່ງປັນ</h2>
-<p class="warn" id="inapp" hidden>ເປີດຢູ່ໃນແອັບແຊັດ: ກົດໂທໄດ້ປົກກະຕິ, ແຕ່ຈະບັນທຶກເບີ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ໃຫ້ກົດ ⋯ ຫຼື ⋮ → "ເປີດໃນ Safari / Chrome" ກ່ອນ.</p>
-<a class="btn main" href="Khamhoung-emergency.vcf">ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ</a>
-<button class="btn" id="share">ແບ່ງປັນ</button>
-<button class="btn" id="copyall">ສຳເນົາຂໍ້ຄວາມທັງໝົດ</button>
+<p class="note" id="inapp" hidden>ເປີດຢູ່ໃນແອັບແຊັດ: ກົດໂທໄດ້ປົກກະຕິ, ແຕ່ຈະບັນທຶກເບີ ຫຼື ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ໃຫ້ກົດ ⋯ ຫຼື ⋮ → "ເປີດໃນ Safari / Chrome" ກ່ອນ.</p>
+<a class="btn primary" href="Khamhoung-emergency.vcf"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ</a>
+<div class="pair">
+ <button class="btn" id="share"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>ແບ່ງປັນ</button>
+ <button class="btn" id="copyall"><svg><use href="#cp"/></svg>ສຳເນົາທັງໝົດ</button>
+</div>
 
-<h2>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</h2>
+<h2>ເວລາໂທ ໃຫ້ບອກ 3 ຢ່າງ</h2>
+<ol class="steps">
+ <li><span class="n">1</span><span><b>ຢູ່ໃສ:</b> "ບ້ານຄຳຮຸ່ງ, ເມືອງໄຊທານີ" + ຈຸດສັງເກດ</span></li>
+ <li><span class="n">2</span><span><b>ເກີດຫຍັງ</b> ແລະ ມີຄົນເຈັບຈັກຄົນ</span></li>
+ <li><span class="n">3</span><span><b>ເບີໂທກັບ</b>, ຢ່າວາງສາຍກ່ອນ</span></li>
+</ol>
+<p class="note">⚠️ ເຄີຍມີກຸ່ມແອບອ້າງເປັນກູ້ໄພມາເກັບເງິນ. ກູ້ໄພແທ້ ໃສ່ເຄື່ອງແບບມີຊື່ Vientiane Rescue ຫຼື ກາແດງລາວ.</p>
+
+<details>
+<summary>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ ແລະ ໃຊ້ຕອນບໍ່ມີເນັດ</summary>
+<div class="in">
 <p class="how-t"><b>iPhone</b> (ເປີດໃນ Safari)</p>
 <ol class="how">
  <li>ກົດ <span class="chip"><svg class="ios" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>แชร์</span> ລຸ່ມຈໍ (ຖ້າບໍ່ເຫັນ ກົດ <span class="chip"><svg class="ios" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg></span> ກ່ອນ)</li>
@@ -110,20 +179,13 @@ ol{padding-left:22px}
  <li>ກົດ <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>ติดตั้งแอป</span> ຫຼື <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 8v7M8.5 11.5h7"/></svg>เพิ่มลงในหน้าจอหลัก</span></li>
  <li>ກົດ <span class="chip">ติดตั้ง</span> ຫຼື <span class="chip">เพิ่ม</span></li>
 </ol>
-<p><b>ເພື່ອໃຊ້ຕອນບໍ່ມີອິນເຕີເນັດ:</b> ເພີ່ມແລ້ວ ໃຫ້ກົດເປີດໄອຄອນ 1 ເທື່ອ ຕອນທີ່ຍັງມີເນັດ.
+<p style="margin:0"><b>ເພື່ອໃຊ້ຕອນບໍ່ມີອິນເຕີເນັດ:</b> ເພີ່ມແລ້ວ ໃຫ້ກົດເປີດໄອຄອນ 1 ເທື່ອ ຕອນທີ່ຍັງມີເນັດ.
 ທາງທີ່ແນ່ນອນທີ່ສຸດ ແມ່ນກົດ "ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ": ເບີໃນລາຍຊື່ ໂທໄດ້ສະເໝີ ເຖິງບໍ່ມີເນັດ.</p>
-
-<h2>ເວລາໂທ ໃຫ້ບອກ 3 ຢ່າງ</h2>
-<ol>
- <li><b>ຢູ່ໃສ:</b> "ບ້ານຄຳຮຸ່ງ, ເມືອງໄຊທານີ" + ຈຸດສັງເກດ</li>
- <li><b>ເກີດຫຍັງ</b> ແລະ ມີຄົນເຈັບຈັກຄົນ</li>
- <li><b>ເບີໂທກັບ</b>, ຢ່າວາງສາຍກ່ອນ</li>
-</ol>
-
-<p class="warn">⚠️ ເຄີຍມີກຸ່ມແອບອ້າງເປັນກູ້ໄພມາເກັບເງິນ. ກູ້ໄພແທ້ ໃສ່ເຄື່ອງແບບມີຊື່ Vientiane Rescue ຫຼື ກາແດງລາວ.</p>
+</div>
+</details>
 
 <p class="src">ແຫຼ່ງຂໍ້ມູນ: GOV.UK Laos travel advice, ກະຊວງການຕ່າງປະເທດຝຣັ່ງ, ສະຖານທູດຟີລິບປິນ, Vientiane Times (2022)</p>
-</main>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
