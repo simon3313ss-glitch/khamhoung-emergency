@@ -42,6 +42,11 @@ button,.btn{font:inherit;min-height:44px;min-width:44px;border-radius:10px;borde
 .btn{display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:10px;text-decoration:none;font-weight:700}
 .btn.main{background:var(--red);color:#fff;border-color:var(--red)}
 ol{padding-left:22px}
+.how-t{margin:12px 0 4px}
+.how li{margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 8px;font-family:"Noto Sans Thai","Noto Sans Lao",system-ui,sans-serif}
+.chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ios{color:#0a84ff}
 .warn{border-left:6px solid #f0a500;background:#fff6e0;color:#3a2a00;padding:12px 14px;border-radius:8px}
 .src{color:var(--muted);font-size:14px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -90,8 +95,18 @@ ol{padding-left:22px}
 <button class="btn" id="copyall">ສຳເນົາຂໍ້ຄວາມທັງໝົດ</button>
 
 <h2>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</h2>
-<p><b>iPhone:</b> ເປີດໃນ Safari → ກົດ ⬆️ → ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ<br>
-<b>Android:</b> ເປີດໃນ Chrome → ກົດ ⋮ → ຕິດຕັ້ງແອັບ</p>
+<p class="how-t"><b>iPhone</b> (ເປີດໃນ Safari)</p>
+<ol class="how">
+ <li>ກົດ <span class="chip"><svg class="ios" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg>แชร์</span> ລຸ່ມຈໍ (ຖ້າບໍ່ເຫັນ ກົດ <span class="chip"><svg class="ios" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg></span> ກ່ອນ)</li>
+ <li>ເລື່ອນລົງ ກົດ <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>เพิ่มไปยังหน้าจอโฮม</span></li>
+ <li>ກົດ <span class="chip ios">เพิ่ม</span> ມຸມຂວາເທິງ</li>
+</ol>
+<p class="how-t"><b>Android</b> (ເປີດໃນ Chrome)</p>
+<ol class="how">
+ <li>ກົດ <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg></span> ມຸມຂວາເທິງ</li>
+ <li>ກົດ <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg>ติดตั้งแอป</span> ຫຼື <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M12 8v7M8.5 11.5h7"/></svg>เพิ่มลงในหน้าจอหลัก</span></li>
+ <li>ກົດ <span class="chip">ติดตั้ง</span> ຫຼື <span class="chip">เพิ่ม</span></li>
+</ol>
 <p><b>ເພື່ອໃຊ້ຕອນບໍ່ມີອິນເຕີເນັດ:</b> ເພີ່ມແລ້ວ ໃຫ້ກົດເປີດໄອຄອນ 1 ເທື່ອ ຕອນທີ່ຍັງມີເນັດ.
 ທາງທີ່ແນ່ນອນທີ່ສຸດ ແມ່ນກົດ "ບັນທຶກເບີທັງໝົດໃສ່ໂທລະສັບ": ເບີໃນລາຍຊື່ ໂທໄດ້ສະເໝີ ເຖິງບໍ່ມີເນັດ.</p>
 
